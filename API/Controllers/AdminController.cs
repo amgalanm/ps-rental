@@ -1,0 +1,24 @@
+using API.Dtos;
+using API.Mappings;
+using Core.Entities;
+using Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace API.Controllers;
+
+[ApiController]
+[Authorize(Roles = "Admin")]
+[Route("api/admin")]
+public class AdminController(StoreContext context) : ControllerBase
+{
+    [HttpGet("rentals/expired")]
+    public async Task<ActionResult<List<RentalDto>>> GetExpiredRentals()
+    {
+        return await context.Rentals
+            .Where(r => r.Status == RentalStatus.Active && r.EndDate < DateTime.UtcNow)
+            .Select(RentalMappings.ToDto)
+            .ToListAsync();
+    }
+}
