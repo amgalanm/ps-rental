@@ -14,11 +14,11 @@ namespace API.Controllers;
 public class AdminController(StoreContext context) : ControllerBase
 {
     [HttpGet("rentals/expired")]
-    public async Task<ActionResult<List<RentalDto>>> GetExpiredRentals()
+    public async Task<ActionResult<List<AdminRentalDto>>> GetExpiredRentals()
     {
         return await context.Rentals
             .Where(r => r.Status == RentalStatus.Active && r.EndDate < DateTime.UtcNow)
-            .Select(RentalMappings.ToDto)
+            .Select(RentalMappings.ToAdminDto)
             .ToListAsync();
     }
 }
