@@ -21,4 +21,18 @@ public class AdminController(StoreContext context) : ControllerBase
             .Select(RentalMappings.ToAdminDto)
             .ToListAsync();
     }
+
+    [HttpPut("accounts/{id:int}/password")]
+    public async Task<ActionResult> ChangePassword(int id, UpdatePsnPasswordDto dto)
+    {
+        var account = await context.PsnAccounts.FindAsync(id);
+
+        if (account == null) return NotFound();
+
+        account.Password = dto.NewPassword;
+
+        await context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }
