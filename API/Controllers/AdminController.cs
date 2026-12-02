@@ -35,4 +35,32 @@ public class AdminController(StoreContext context) : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("games/{id:int}/archive")]
+    public async Task<ActionResult> ArchiveGame(int id)
+    {
+        var game = await context.Games.FindAsync(id);
+
+        if (game == null) return NotFound();
+
+        game.IsArchived = true;
+
+        await context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("games/{id:int}/unarchive")]
+    public async Task<ActionResult> UnarchiveGame(int id)
+    {
+        var game = await context.Games.FindAsync(id);
+
+        if (game == null) return NotFound();
+
+        game.IsArchived = false;
+
+        await context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

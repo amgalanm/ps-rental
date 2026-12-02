@@ -29,6 +29,7 @@ public class GamesController(StoreContext context) : ControllerBase
     {
         return await context.Games
             .Where(g => !g.IsArchived)
+            .OrderBy(g => g.Name)
             .Select(GameMappings.ToDto)
             .ToListAsync();
     }
