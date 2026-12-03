@@ -63,4 +63,27 @@ public class AdminController(StoreContext context) : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPost("accounts")]
+    public async Task<ActionResult> CreatePsnAccount(CreatePsnAccountDto dto)
+    {
+        var game = await context.Games.FindAsync(dto.GameId);
+
+        if (game == null) return Problem("Не удалось найти игру", statusCode: 400);
+
+        var psnAccount = new PsnAccount
+        {
+            Email = dto.Email,
+            Password = dto.Password,
+            GameId = dto.GameId,
+            Status = AccountStatus.Active,
+            Note = dto.Note
+        };
+
+        context.PsnAccounts.Add(psnAccount);
+
+        await context.SaveChangesAsync();
+
+        return StatusCode(StatusCodes.Status201Created, new { id = psnAccount.Id });
+    }
 }
