@@ -82,7 +82,14 @@ public class AdminController(StoreContext context) : ControllerBase
 
         context.PsnAccounts.Add(psnAccount);
 
-        await context.SaveChangesAsync();
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (ex.IsUniqueViolation())
+        {
+            return Problem("Данный email уже занят", statusCode: 409);
+        }
 
         return StatusCode(StatusCodes.Status201Created, new { id = psnAccount.Id });
     }

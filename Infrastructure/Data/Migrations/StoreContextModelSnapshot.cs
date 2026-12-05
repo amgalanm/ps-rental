@@ -151,6 +151,9 @@ namespace Infrastructure.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Email")
+                        .IsUnique();
+
                     b.HasIndex("GameId");
 
                     b.ToTable("PsnAccounts");
