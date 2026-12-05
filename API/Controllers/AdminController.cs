@@ -93,4 +93,21 @@ public class AdminController(StoreContext context) : ControllerBase
 
         return StatusCode(StatusCodes.Status201Created, new { id = psnAccount.Id });
     }
+
+    [HttpPut("rentals/{id:int}/complete")]
+    public async Task<ActionResult> CompleteRental(int id)
+    {
+        var rental = await context.Rentals.FindAsync(id);
+
+        if (rental == null) return NotFound();
+
+        if (rental.Status != RentalStatus.Active)
+            return Problem("Аренда уже завершена", statusCode: 409);
+
+        rental.Status = RentalStatus.Completed;
+
+        await context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }
