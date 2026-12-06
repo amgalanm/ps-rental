@@ -121,22 +121,4 @@ public class RentalsController(StoreContext context) : ControllerBase
             .Select(RentalMappings.ToDto)
             .ToListAsync();
     }
-
-    [HttpPut("{id:int}/complete")]
-    [Authorize(Roles = "Admin")]
-    public async Task<ActionResult> CompleteRental(int id)
-    {
-        var rental = await context.Rentals.FindAsync(id);
-
-        if (rental == null) return NotFound();
-
-        if (rental.Status != RentalStatus.Active)
-            return Problem("Аренда уже завершена", statusCode: 400);
-
-        rental.Status = RentalStatus.Completed;
-
-        await context.SaveChangesAsync();
-
-        return NoContent();
-    }
 }

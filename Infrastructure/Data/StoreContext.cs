@@ -43,5 +43,9 @@ public class StoreContext(DbContextOptions options,
             .WithMany(a => a.Rentals)
             .HasForeignKey(r => r.PsnAccountId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<PsnAccount>()
+            .HasIndex(p => p.Email)
+            .IsUnique();
     }
 }
