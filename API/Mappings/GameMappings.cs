@@ -28,4 +28,15 @@ public static class GameMappings
             };
         }
     }
+
+    public static Expression<Func<Game, AdminGameDto>> ToAdminDto => g => new AdminGameDto
+    {
+        Id = g.Id,
+        Name = g.Name,
+        Platform = g.Platform,
+        PriceWithActivation = g.PriceWithActivation,
+        PriceWithoutActivation = g.PriceWithoutActivation,
+        IsArchived = g.IsArchived,
+        ActiveAccountsCount = g.PsnAccounts.Count(a => a.Status == AccountStatus.Active)
+    };
 }

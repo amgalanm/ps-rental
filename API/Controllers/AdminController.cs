@@ -110,4 +110,13 @@ public class AdminController(StoreContext context) : ControllerBase
 
         return NoContent();
     }
+
+    [HttpGet("games")]
+    public async Task<ActionResult<List<AdminGameDto>>> GetGames()
+    {
+        return await context.Games
+            .OrderBy(g => g.Name)
+            .Select(GameMappings.ToAdminDto)
+            .ToListAsync();
+    }
 }
