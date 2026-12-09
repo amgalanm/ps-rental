@@ -1,2 +1,9 @@
 <h1>{{ title() }}</h1>
+
+<ul>
+  @for (game of games(); track game.id) {
+    <li>{{ game.name }} — {{ game.platform }}</li>
+  }
+</ul>
+
 <router-outlet />
