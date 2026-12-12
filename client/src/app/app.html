@@ -1,5 +1,4 @@
-<h1>{{ title() }}</h1>
-
+<h1 class="text-4xl font-bold text-blue-500">{{ title() }}</h1>
 <ul>
   @for (game of games(); track game.id) {
     <li>{{ game.name }} — {{ game.platform }}</li>
