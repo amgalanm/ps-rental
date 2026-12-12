@@ -1,0 +1,5 @@
+<ul>
+  @for (game of games(); track game.id) {
+    <li>{{ game.name }} — {{ game.platform }}</li>
+  }
+</ul>
