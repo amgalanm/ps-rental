@@ -1,9 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Game } from '../../shared/models/game';
 import { GameService } from '../../core/services/game.service';
+import { GameCard } from '../../shared/components/game-card/game-card';
 
 @Component({
-  imports: [],
+  imports: [
+    GameCard
+  ],
   selector: 'app-catalog',
   styleUrl: './catalog.scss',
   templateUrl: './catalog.html',

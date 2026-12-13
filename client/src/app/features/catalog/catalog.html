@@ -1,5 +1,5 @@
-<ul>
+<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
   @for (game of games(); track game.id) {
-    <li>{{ game.name }} — {{ game.platform }}</li>
+    <app-game-card [game]="game" />
   }
-</ul>
+</div>
