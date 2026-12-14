@@ -1,37 +1,41 @@
-<article class="flex h-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-  <div class="flex aspect-[3/4] items-center justify-center bg-zinc-800">
-    <span class="px-3 text-center font-semibold text-zinc-500">{{ game().name }}</span>
-  </div>
-
-  <div class="flex flex-1 flex-col gap-3 p-3">
-    <div>
-      <span class="rounded bg-zinc-800 px-1.5 py-0.5 text-xs font-medium text-zinc-300">
-        {{ game().platform }}
-      </span>
-      <h2 class="mt-2 line-clamp-2 text-sm font-semibold">{{ game().name }}</h2>
+<a [routerLink]="['/games', game().id]" class="block h-full">
+  <article
+    class="flex h-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 transition hover:border-zinc-600"
+  >
+    <div class="flex aspect-[3/4] items-center justify-center bg-zinc-800">
+      <span class="px-3 text-center font-semibold text-zinc-500">{{ game().name }}</span>
     </div>
 
-    <div class="mt-auto space-y-1 text-xs">
-      <div class="flex justify-between gap-2">
-        <span class="whitespace-nowrap text-zinc-400">С активацией</span>
-        @if (game().isAvailableWithActivation) {
-          <span class="font-semibold text-blue-400">{{ game().priceWithActivation }} ₽</span>
-        } @else {
-          <span class="whitespace-nowrap text-zinc-600 line-through"
-            >{{ game().priceWithActivation }} ₽</span
-          >
-        }
+    <div class="flex flex-1 flex-col gap-3 p-3">
+      <div>
+        <span class="rounded bg-zinc-800 px-1.5 py-0.5 text-xs font-medium text-zinc-300">
+          {{ game().platform }}
+        </span>
+        <h2 class="mt-2 line-clamp-2 text-sm font-semibold">{{ game().name }}</h2>
       </div>
-      <div class="flex justify-between gap-2">
-        <span class="whitespace-nowrap text-zinc-400">Без активации</span>
-        @if (game().isAvailableWithoutActivation) {
-          <span class="font-semibold text-blue-400">{{ game().priceWithoutActivation }} ₽</span>
-        } @else {
-          <span class="whitespace-nowrap text-zinc-600 line-through"
-            >{{ game().priceWithoutActivation }} ₽</span
-          >
-        }
+
+      <div class="mt-auto space-y-1 text-xs">
+        <div class="flex justify-between gap-2">
+          <span class="whitespace-nowrap text-zinc-400">С активацией</span>
+          @if (game().isAvailableWithActivation) {
+            <span class="font-semibold text-blue-400">{{ game().priceWithActivation }} ₽</span>
+          } @else {
+            <span class="whitespace-nowrap text-zinc-600 line-through"
+              >{{ game().priceWithActivation }} ₽</span
+            >
+          }
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="whitespace-nowrap text-zinc-400">Без активации</span>
+          @if (game().isAvailableWithoutActivation) {
+            <span class="font-semibold text-blue-400">{{ game().priceWithoutActivation }} ₽</span>
+          } @else {
+            <span class="whitespace-nowrap text-zinc-600 line-through"
+              >{{ game().priceWithoutActivation }} ₽</span
+            >
+          }
+        </div>
       </div>
     </div>
-  </div>
-</article>
+  </article>
+</a>

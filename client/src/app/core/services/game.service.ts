@@ -10,4 +10,8 @@ export class GameService {
   getGames() {
     return this.http.get<Game[]>(this.baseUrl + 'games');
   }
+
+  getGame(id:number) {
+    return this.http.get<Game>(`${this.baseUrl}games/${id}`);
+  }
 }
