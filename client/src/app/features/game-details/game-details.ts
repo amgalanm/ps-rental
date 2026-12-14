@@ -1,10 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { GameService } from '../../core/services/game.service';
 import { Game } from '../../shared/models/game';
 
 @Component({
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   selector: 'app-game-details',
   styleUrl: './game-details.scss',
   templateUrl: './game-details.html',
