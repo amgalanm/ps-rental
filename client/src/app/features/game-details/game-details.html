@@ -1,0 +1,45 @@
+<a routerLink="/" class="mb-6 inline-block text-sm text-zinc-400 hover:text-zinc-200">← Каталог</a>
+
+@if (game(); as game) {
+  <div class="grid gap-8 md:grid-cols-[280px_1fr]">
+    <div class="flex aspect-3/4 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-800">
+      <span class="px-4 text-center text-lg font-semibold text-zinc-500">{{ game.name }}</span>
+    </div>
+
+    <div>
+      <span class="rounded bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-300">{{ game.platform }}</span>
+      <h2 class="mt-3 text-3xl font-bold">{{ game.name }}</h2>
+      <p class="mt-4 max-w-2xl text-zinc-400">{{ game.description }}</p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+          <h3 class="font-semibold">С активацией</h3>
+          <p class="mt-1 text-sm text-zinc-400">
+            Ваша консоль становится основной для аккаунта: играете со своего профиля, интернет не обязателен.
+          </p>
+          <p class="mt-4 text-2xl font-bold">{{ game.priceWithActivation }} ₽</p>
+          <button
+            type="button"
+            [disabled]="!game.isAvailableWithActivation"
+            class="mt-4 rounded-lg bg-blue-600 px-4 py-2 font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500">
+            @if (game.isAvailableWithActivation) { Арендовать на 10 дней } @else { Нет в наличии }
+          </button>
+        </div>
+
+        <div class="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+          <h3 class="font-semibold">Без активации</h3>
+          <p class="mt-1 text-sm text-zinc-400">
+            Играете под нашим профилем, нужно постоянное подключение к интернету.
+          </p>
+          <p class="mt-4 text-2xl font-bold">{{ game.priceWithoutActivation }} ₽</p>
+          <button
+            type="button"
+            [disabled]="!game.isAvailableWithoutActivation"
+            class="mt-4 rounded-lg bg-blue-600 px-4 py-2 font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500">
+            @if (game.isAvailableWithoutActivation) { Арендовать на 10 дней } @else { Нет в наличии }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
