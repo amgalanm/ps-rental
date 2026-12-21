@@ -1,0 +1,11 @@
+<header class="border-b border-zinc-800">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
+    <a routerLink="/" class="text-xl font-bold">PS Rental</a>
+
+    @if (accountService.currentUser(); as user) {
+      <span class="text-sm text-zinc-400">{{ user.email }}</span>
+    } @else {
+      <a routerLink="/login" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold transition hover:bg-blue-500">Войти</a>
+    }
+  </div>
+</header>
