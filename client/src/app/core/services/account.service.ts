@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { tap } from 'rxjs';
+import { tap, using } from 'rxjs';
 import { User } from '../../shared/models/user';
 
 @Injectable({ providedIn: 'root' })
@@ -17,6 +17,12 @@ export class AccountService {
   getUserInfo() {
     return this.http.get<User>(this.baseUrl + 'manage/info').pipe(
       tap(user => this.currentUser.set(user))
+    );
+  }
+
+  logout() {
+    return this.http.post(this.baseUrl + 'account/logout', {}).pipe(
+      tap(() => this.currentUser.set(null))
     );
   }
 }
