@@ -4,23 +4,38 @@
   <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
     <div>
       <label for="email" class="mb-1 block text-sm text-zinc-400">Email</label>
-      <input id="email" type="email" formControlName="email"
-        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 outline-none focus:border-blue-500" />
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 outline-none focus:border-blue-500"
+      />
     </div>
 
     <div>
       <label for="password" class="mb-1 block text-sm text-zinc-400">Пароль</label>
-      <input id="password" type="password" formControlName="password"
-        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 outline-none focus:border-blue-500" />
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 outline-none focus:border-blue-500"
+      />
     </div>
 
     @if (error(); as error) {
       <p class="text-sm text-red-400">{{ error }}</p>
     }
 
-    <button type="submit" [disabled]="form.invalid"
-      class="w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500">
+    <button
+      type="submit"
+      [disabled]="form.invalid"
+      class="w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+    >
       Войти
     </button>
   </form>
+  <p class="mt-4 text-sm text-zinc-400">
+    Нет аккаунта?
+    <a routerLink="/register" class="text-blue-400 hover:text-blue-300">Зарегистрироваться</a>
+  </p>
 </div>

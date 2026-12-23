@@ -25,4 +25,8 @@ export class AccountService {
       tap(() => this.currentUser.set(null))
     );
   }
+
+  register(email: string, password: string) {
+    return this.http.post(this.baseUrl + 'register', {email, password});
+  }
 }
